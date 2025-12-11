@@ -36,8 +36,51 @@ def get_associated_items(graph, item, k):
 
 #bfs to find related items
 def bfs_related_items(graph, item, depth):
-    pass
+    #missing item
+    if item not in graph:
+        return []
+    
+    #queue holds (node, level)
+    queue = [(item, 0)]
+    visited = set([item])
+    result = []
+
+    while queue:
+        current, level = queue.pop(0)
+
+        #stop expanding when limit reached
+        if level == depth:
+            continue
+        #explore neighbors
+        for neighbor in graph[current]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                result.append(neighbor)
+                queue.append((neighbor, level + 1))
+
+    return result
+
 
 #recommend items for a basket
 def recommend_for_basket(graph, basket, n):
-    pass
+    scores = {}
+    #remove duplicates from basket
+    basket = list(set(basket))
+
+    #compute score for each candidate item
+    for item in basket:
+        if item not in graph:
+            continue
+
+        for neighbor, weight in graph[item].items():
+            #do not recommend items already in basket
+            if neighbor in basket:
+                continue
+            scores[neighbor] = scores.get(neighbor, 0) + weight
+
+    #convert to list of tuples
+    result = [(item, scores[item]) for item in scores]
+    #sort descending by score
+    result.sort(key=lambda x: x[1], reverse=True)
+
+    return result[:n]
