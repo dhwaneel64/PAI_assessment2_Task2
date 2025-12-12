@@ -14,9 +14,11 @@ class TestFilters(unittest.TestCase):
         #sample graph for testing
         self.graph = {
             "bread": {"milk": 5, "eggs": 1},
-            "milk": {"bread": 5},
-            "eggs": {"bread": 1}
+            "milk": {"bread": 5, "butter": 3},
+            "eggs": {"bread": 1},
+            "butter": {"milk": 3}
         }
+
 
     #test filtering by min_weight only
     def test_min_weight(self):

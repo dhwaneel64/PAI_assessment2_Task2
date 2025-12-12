@@ -48,4 +48,21 @@ def filter_graph(graph, min_weight=1, focus_item=None):
 
 #get top k neighbors for an item
 def get_top_k_neighbors(graph, item, k):
-    pass
+    #invalid k
+    if k <= 0:
+        return []
+    
+    #missing item
+    if item not in graph:
+        return []
+    neighbors = graph[item]
+
+    #convert to list of (item, weight)
+    pairs = []
+    for name in neighbors:
+        pairs.append((name, neighbors[name]))
+    #sort by weight descending
+    pairs.sort(key=lambda x: x[1], reverse=True)
+
+    #return top k
+    return pairs[:k]
