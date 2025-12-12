@@ -7,7 +7,7 @@ current_dir = os.path.dirname(__file__)
 parent_dir = os.path.dirname(current_dir)
 sys.path.append(parent_dir)
 
-from filters import filter_graph
+from filters import filter_graph, get_top_k_neighbors
 
 class TestFilters(unittest.TestCase):
     def setUp(self):
@@ -50,6 +50,34 @@ class TestFilters(unittest.TestCase):
     def test_empty_graph(self):
         filtered = filter_graph({}, min_weight=3)
         self.assertEqual(filtered, {})
+
+    def test_top_k_basic(self):
+        result = get_top_k_neighbors(self.graph, "milk", 2)
+        expected = [
+            ("bread", 5),
+            ("butter", 3)
+        ]
+        self.assertEqual(result, expected)
+
+    def test_top_k_less_than_k(self):
+        result = get_top_k_neighbors(self.graph, "bread", 5)
+        expected = [
+            ("milk", 5),
+            ("eggs", 1)
+        ]
+        self.assertEqual(result, expected)
+
+    def test_top_k_k_equals_one(self):
+        result = get_top_k_neighbors(self.graph, "milk", 1)
+        self.assertEqual(result, [("bread", 5)])
+
+    def test_top_k_item_not_in_graph(self):
+        result = get_top_k_neighbors(self.graph, "cheese", 3)
+        self.assertEqual(result, [])
+
+    def test_top_k_invalid_k(self):
+        result = get_top_k_neighbors(self.graph, "milk", 0)
+        self.assertEqual(result, [])
 
 if __name__ == "__main__":
     unittest.main()

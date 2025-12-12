@@ -45,3 +45,7 @@ def filter_graph(graph, min_weight=1, focus_item=None):
             filtered[neighbor][item] = weight
 
     return filtered
+
+#get top k neighbors for an item
+def get_top_k_neighbors(graph, item, k):
+    pass
