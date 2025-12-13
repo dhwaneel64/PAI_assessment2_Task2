@@ -121,3 +121,6 @@ def get_graph_stats(graph):
         "strongest_edge": strongest_edge
     }
 
+#get item popularity by total cooccurrence weight
+def get_item_popularity(graph, k):
+    pass

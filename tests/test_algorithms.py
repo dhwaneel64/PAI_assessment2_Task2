@@ -12,7 +12,8 @@ from algorithms import (
     get_associated_items,
     bfs_related_items,
     recommend_for_basket,
-    get_graph_stats
+    get_graph_stats,
+    get_item_popularity
 )
 
 class TestAlgorithms(unittest.TestCase):
@@ -81,6 +82,17 @@ class TestAlgorithms(unittest.TestCase):
 
         #strongest edge is bread-milk with weight 3
         self.assertEqual(stats["strongest_edge"], ("bread", "milk", 3))
+
+
+    #test item popularity
+    def test_global_item_popularity_basic(self):
+        result = get_item_popularity(self.graph, 2)
+
+        expected = [
+            ("milk", 5),  
+            ("bread", 4)  
+        ]
+        self.assertEqual(result, expected)
 
 
 if __name__ == "__main__":
