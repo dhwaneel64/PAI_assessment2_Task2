@@ -11,7 +11,8 @@ from algorithms import (
     get_top_pairs,
     get_associated_items,
     bfs_related_items,
-    recommend_for_basket
+    recommend_for_basket,
+    get_graph_stats
 )
 
 class TestAlgorithms(unittest.TestCase):
@@ -66,6 +67,21 @@ class TestAlgorithms(unittest.TestCase):
         result2 = recommend_for_basket(self.graph, ["bread", "milk"], 1)
         #combined score for eggs = 1 + 2 = 3
         self.assertEqual(result2[0], ("eggs", 3))
+
+
+    #test graph statistics
+    def test_get_graph_stats(self):
+        stats = get_graph_stats(self.graph)
+
+        #number of nodes
+        self.assertEqual(stats["num_nodes"], 4)
+
+        #edges: bread-milk, bread-eggs, milk-eggs
+        self.assertEqual(stats["num_edges"], 3)
+
+        #strongest edge is bread-milk with weight 3
+        self.assertEqual(stats["strongest_edge"], ("bread", "milk", 3))
+
 
 if __name__ == "__main__":
     unittest.main()

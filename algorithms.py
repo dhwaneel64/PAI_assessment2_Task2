@@ -84,3 +84,7 @@ def recommend_for_basket(graph, basket, n):
     result.sort(key=lambda x: x[1], reverse=True)
 
     return result[:n]
+
+#get basic graph statistics
+def get_graph_stats(graph):
+    pass
