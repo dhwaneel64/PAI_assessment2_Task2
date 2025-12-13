@@ -123,4 +123,27 @@ def get_graph_stats(graph):
 
 #get item popularity by total cooccurrence weight
 def get_item_popularity(graph, k):
-    pass
+    #invalid k
+    if k <= 0:
+        return []
+    popularity = {}
+
+    #accumulate total weights per item
+    for item in graph:
+        total = 0
+        for neighbor, weight in graph[item].items():
+            total += weight
+        #ignore isolated items
+        if total > 0:
+            popularity[item] = total
+
+    #convert to list of tuples
+    result = []
+    for item, total in popularity.items():
+        result.append((item, total))
+
+    #sort by total weight descending
+    result.sort(key=lambda x: x[1], reverse=True)
+
+    #return top k
+    return result[:k]
