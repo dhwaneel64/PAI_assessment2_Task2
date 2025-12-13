@@ -82,9 +82,42 @@ def recommend_for_basket(graph, basket, n):
     result = [(item, scores[item]) for item in scores]
     #sort descending by score
     result.sort(key=lambda x: x[1], reverse=True)
-
     return result[:n]
 
 #get basic graph statistics
 def get_graph_stats(graph):
-    pass
+    #empty graph
+    if not graph:
+        return {
+            "num_nodes": 0,
+            "num_edges": 0,
+            "strongest_edge": None
+        }
+
+    #count nodes
+    num_nodes = len(graph)
+    seen = set()
+    num_edges = 0
+    strongest_edge = None
+    max_weight = -1
+
+    for item in graph:
+        for neighbor, weight in graph[item].items():
+            #to avoid double counting undirected edges
+            key = tuple(sorted([item, neighbor]))
+            if key in seen:
+                continue
+            seen.add(key)
+            num_edges += 1
+
+            #track strongest edge
+            if weight > max_weight:
+                max_weight = weight
+                strongest_edge = (item, neighbor, weight)
+
+    return {
+        "num_nodes": num_nodes,
+        "num_edges": num_edges,
+        "strongest_edge": strongest_edge
+    }
+
