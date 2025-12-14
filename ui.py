@@ -233,9 +233,11 @@ def start(conn):
                 print("no related items found")
                 continue
 
-            print(f"items related to {item} within depth {depth}:")
-            for name in related:
-                    print(f"- {name}")
+            max_show = int(input("enter how many results to show: "))
+            result = bfs_related_items(graph, item, depth)
+            print(f"{max_show} items related to {item} within depth {depth}:")
+            for i in result[:max_show]:
+                print("-" ,i)
 
         elif choice == "11":
             print("exiting application")
